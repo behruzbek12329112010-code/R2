@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Full Stack Enterprise Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-left">
+            <button id="menu-toggle-btn" class="menu-toggle-btn" title="Menyuni ochish">☰</button>
+            <div class="brand-zone">
+                <div class="react-icon-pulse"></div>
+                <h2>React<span>Core</span> Wiki</h2>
+            </div>
+            
+            <nav class="header-nav">
+                <a href="#react-home" class="nav-link active">Darsliklar</a>
+                <a href="#resources" class="nav-link" onclick="alert('Tez kunda: Qo\'shimcha kutubxonalar va cheat-sheetlar ro\'yxati!')">Resurslar</a>
+                <a href="#community" class="nav-link" onclick="alert('Tez kunda: Global React dasturchilar hamjamiyati!')">Community</a>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <div class="search-container">
+                <input type="text" id="global-search" placeholder="Mavzularni qidirish (Masalan: useState)..." autocomplete="off">
+                <div id="search-results" class="search-dropdown hidden"></div>
+            </div>
+
+            <div class="theme-switch-wrapper" title="Dizaynni o'zgartirish">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle" />
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="academy-progress-wrapper">
+                <div class="progress-info">
+                    <span id="global-percentage">0% O'zlashtirildi</span>
+                    <span id="rank-badge" class="badge senior">Junior</span>
+                </div>
+                <div class="track-bar">
+                    <div id="fill-bar"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="core-layout">
+        <aside class="sidebar-navigation">
+            <div class="sidebar-scroller" id="sidebar-menu-container"></div>
+        </aside>
+
+        <main class="content-viewport" id="render-viewport"></main>
+    </div>
+
+    <div id="playground-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Jonli React Muharriri (Try it Yourself)</h3>
+                <button class="close-btn" id="close-playground">×</button>
+            </div>
+            <div class="playground-layout">
+                <div class="editor-pane">
+                    <textarea id="live-code-editor" spellcheck="false"></textarea>
+                    <button class="nav-action-btn run-btn" id="run-code-btn">▶ Kodni Ishga Tushirish</button>
+                </div>
+                <div class="preview-pane">
+                    <iframe id="live-preview-frame"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand-section">
+                <div class="brand-zone">
+                    <div class="react-icon-pulse"></div>
+                    <h2>React<span>Core</span> Wiki</h2>
+                </div>
+                <p class="footer-desc">O'zbekistonda React va zamonaviy Frontend texnologiyalarini professional darajada o'rganish uchun mo'ljallangan gigant enterprise ensiklopediya va amaliy laboratoriya platformasi.</p>
+                <div class="footer-socials">
+                    <a href="https://github.com" target="_blank" class="social-icon">GitHub</a>
+                    <a href="https://telegram.org" target="_blank" class="social-icon">Telegram</a>
+                    <a href="#" class="social-icon">YouTube</a>
+                </div>
+            </div>
+
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <h4>Kutubxona</h4>
+                    <ul>
+                        <li><a href="#react-home">Kirish darslari</a></li>
+                        <li><a href="#react-intro">Virtual DOM asoslari</a></li>
+                        <li><a href="#">Xavfsizlik va Tezlik</a></li>
+                        <li><a href="#">Best Practices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resurslar</h4>
+                    <ul>
+                        <li><a href="#" onclick="alert('Tez kunda!')">NPM Paketlar</a></li>
+                        <li><a href="#" onclick="alert('Tez kunda!')">React Cheat Sheet</a></li>
+                        <li><a href="#" onclick="alert('Tez kunda!')">Intervyu Savollari</a></li>
+                        <li><a href="#" onclick="alert('Tez kunda!')">E-Kitoblar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Platforma</h4>
+                    <ul>
+                        <li><a href="#" onclick="alert('Loyiha dasturchisi: Siz!')">Muallif haqida</a></li>
+                        <li><a href="#" onclick="alert('Yordam bo\'limi yaqin orada ishga tushadi')">Yordam Markazi</a></li>
+                        <li><a href="#" onclick="alert('Xizmat ko\'rsatish qoidalari mavjud emas')">Foydalanish Qoidalari</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ReactCore Wiki Enterprise Academy. Barcha huquqlar himoyalangan. Tuzuvchi: <span class="author-highlight">Frontend Developer</span></p>
+        </div>
+    </footer>
+<script>
+    // ... [Sizning eski Gigant kodingiz to'liqligicha turibdi] ...
+
+// --- SIZNING MAVJUD FUNKSIYALARINGIZ TAGIDAN USHBU MOBIL LOGIKANI TEKSHIRIB QO'YING ---
+document.addEventListener("DOMContentLoaded", () => {
+    const menuToggleBtn = document.getElementById("menu-toggle-btn");
+    if (menuToggleBtn) {
+        menuToggleBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            document.body.classList.toggle("sidebar-open");
+        });
+    }
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".sidebar-navigation") && !e.target.closest("#menu-toggle-btn")) {
+            document.body.classList.remove("sidebar-open");
+        }
+    });
+    window.addEventListener("hashchange", () => {
+        document.body.classList.remove("sidebar-open");
+    });
+});
+
+// --- 1. FULL GIGANT DATABASE ---
+const megaAcademyDatabase = {
+    "REACT MAIN": {
+        "react-home": {
+            title: "React Home - Kirish va Missiya",
+            science: "React - deklarativ va komponentlarga asoslangan interfeyslarni qurish uchun JavaScript kutubxonasidir.",
+            analogy: " O'xshatish: Restoranda faqat buyurtma qilingan taom keltirilishi, butun bino boshqatdan qurilmasligi.",
+            code: `function App() {\n  return <h1>React Dunyosiga Xush Kelibsiz!</h1>;\n}`,
+            quiz: { question: "React nima?", options: ["Kutubxona", "Freymvork", "Ma'lumotlar bazasi", "Operatsion tizim"], correct: 0, explain: "To'g'ri, React bu UI kutubxonadir." }
+        },
+        "react-intro": {
+            title: "React Intro - Virtual DOM",
+            science: "Virtual DOM - bu real DOM-ning xotiradagi engil nusxasi bo'lib, o'zgarishlarni lahzada hisoblash imkonini beradi.",
+            analogy: " O'xshatish: Binoni g'ishtdan tiklashdan oldin uning chizmasini (maketini) o'zgartirish.",
+            code: `function App() {\n  return <p>Virtual DOM juda tez ishlaydi!</p>;\n}`,
+            quiz: { question: "Virtual DOM vazifasi nima?", options: ["Xavfsizlik", "Tezlikni oshirish", "CSS ulash", "Dizayn chizish"], correct: 1, explain: "To'g'ri, u faqat o'zgargan qismlarni yangilab tezlikni oshiradi." }
+        },
+        "react-get-started": {
+            title: "React Get Started - Ishni Boshlash",
+            science: "React loyihasini boshlash uchun zamonaviy asboblar (Vite, Next.js yoki CRA) dan foydalaniladi.",
+            analogy: " O'xshatish: Qurilish boshlashdan oldin barcha asboblarni (bolg'a, g'isht) shay qilib olish.",
+            code: `// Terminalda:\n// npm create vite@latest`,
+            quiz: { question: "Hozirda eng tezkor React builder qaysi?", options: ["CRA", "Vite", "Webpack", "Gulp"], correct: 1, explain: "Vite hozirgi kunda eng ommabop va tezkoridir." }
+        },
+        "react-first-app": {
+            title: "React First App - Birinchi Ilova",
+            science: "Birinchi ilova odatda ildiz (root) komponent hisoblangan App.jsx ichida yoziladi.",
+            analogy: " O'xshatish: Yangi daftarning birinchi sahifasiga ismingizni yozish.",
+            code: `function App() {\n  return <h2>Mening birinchi ilovam!</h2>;\n}`,
+            quiz: { question: "Reactda birinchi komponent qayerda ishga tushadi?", options: ["index.html da", "App.jsx da", "style.css da", "package.json da"], correct: 1, explain: "App komponenti asosiy komponent hisoblanadi." }
+        },
+        "react-render-html": {
+            title: "React Render HTML - Ekranga Chiqarish",
+            science: "createRoot funksiyasi yordamida HTML-dagi biror div element ichiga React komponentlari joylashtiriladi.",
+            analogy: " O'xshatish: Teatr sahnasiga aktyorlarni joylashtirish.",
+            code: `const root = ReactDOM.createRoot(document.getElementById('root'));\nroot.render(<App />);`,
+            quiz: { question: "Komponentni HTML ga bog'lovchi metod qaysi?", options: ["createRoot", "renderHTML", "appendChild", "push"], correct: 0, explain: "React 18 da createRoot ishlatiladi." }
+        },
+        "react-upgrade": {
+            title: "React Upgrade - Yangilanishlar",
+            science: "React versiyasini yangilash loyihadagi yangi imkoniyatlar (masalan, Concurrent rejim) va xavfsizlikni ta'minlaydi.",
+            analogy: " O'xshatish: Telefoningiz operatsion tizimini yangilash.",
+            code: `// npm install react@latest react-dom@latest`,
+            quiz: { question: "Paketlarni yangilash qaysi buyruq orqali qilinadi?", options: ["npm install", "npm run", "npm start", "npm init"], correct: 0, explain: "npm install buyrug'i yangi versiyani o'rnatadi." }
+        },
+        "react-es6": {
+            title: "React ES6 - JavaScript Asoslari",
+            science: "React dasturchisi Arrow functions, Classes, Destructuring, Spread operator kabi ES6 standartlarini bilishi shart.",
+            analogy: " O'xshatish: Mashina haydashdan oldin uning qismlarini (rul, pedal) bilish.",
+            code: `const Salom = () => <h1>Arrow Function!</h1>;`,
+            quiz: { question: "Qaysi biri ES6 xususiyati?", options: ["var kalit so'zi", "Arrow function", "alert()", "prompt()"], correct: 1, explain: "Arrow funksiyalar ES6 bilan kirib kelgan." }
+        },
+        "react-jsx-intro": {
+            title: "React JSX Intro - Kirish",
+            science: "JSX (JavaScript XML) - JavaScript fayl ichida HTML kodini yozish imkonini beruvchi sintaktik kengaytmadir.",
+            analogy: " O'xshatish: Shokoladli tort (shokolad va krem bitta shirinlikda birlashgan).",
+            code: `const element = <h1>Bu JSX elementi</h1>;`,
+            quiz: { question: "JSX brauzerda to'g'ridan-to'g'ri ishlaydimi?", options: ["Ha", "Yo'q, uni Babel o'giradi", "Faqat Chrome-da", "Faqat Safari-da"], correct: 1, explain: "Babel JSX kodini oddiy JS kodiga o'tkazib beradi." }
+        },
+        "react-jsx-expressions": {
+            title: "React JSX Expressions - Ifodalar",
+            science: "JSX ichida istalgan JavaScript ifodasini jingalovchi qavslar `{ }` ichida yozish mumkin.",
+            analogy: " O'xshatish: Devordagi ramka ichiga istalgan rasmni almashtirib qo'yish.",
+            code: `function App() {\n  const ism = "Ali";\n  return <h1>Salom, {ism}!</h1>;\n}`,
+            quiz: { question: "JSX ichida dinamik kod qaysi qavsga olinadi?", options: ["( )", "[ ]", "{ }", "< >"], correct: 2, explain: "Jingalovchi qavslar ichida JS kodlari bajariladi." }
+        },
+        "react-jsx-attributes": {
+            title: "React JSX Attributes - Atributlar",
+            science: "JSX elementlariga atribut berishda camelCase ishlatiladi. Masalan, class o'rniga className yoziladi.",
+            analogy: " O'xshatish: Kiyimga yorliq yopishtirish, lekin imlo qoidalariga rioya qilish.",
+            code: `const rasm = <img src="logo.png" className="avatar" />;`,
+            quiz: { question: "JSX-da HTML-dagi 'class' atributi qanday yoziladi?", options: ["class", "className", "styles", "id"], correct: 1, explain: "JS-da 'class' band bo'lgani uchun className ishlatiladi." }
+        },
+        "react-jsx-if": {
+            title: "React JSX If Statements - Shartlar",
+            science: "JSX ichida to'g'ridan-to'g'ri 'if' yozib bo'lmaydi, o'rniga ternar operator `? :` yoki `&&` ishlatiladi.",
+            analogy: " O'xshatish: Chiroq yoniq bo'lsa xona yorug', bo'lmasa qorong'u.",
+            code: `function App() {\n  const tizimda = true;\n  return <div>{tizimda ? <p>Xush kelibsiz</p> : <p>Tizimga kiring</p>}</div>;\n}`,
+            quiz: { question: "JSX ichida shart tekshirish uchun eng ko'p nima ishlatiladi?", options: ["if-else", "switch", "Ternar operator (? :)", "for"], correct: 2, explain: "Ternar operator inline shartlar uchun qulay." }
+        },
+        "react-components": {
+            title: "React Components - Komponentlar",
+            science: "Dasturning qayta ishlatiladigan, mustaqil UI bo'laklari komponent deyiladi.",
+            analogy: " O'xshatish: Lego konstruktori bo'laklari.",
+            code: `function Header() {\n  return <header>Sayt sarlavhasi</header>;\n}`,
+            quiz: { question: "Komponent nima?", options: ["UI bo'lagi", "Ma'lumot turi", "CSS kodi", "O'zgaruvchi"], correct: 0, explain: "Komponentlar mustaqil UI interfeys bloklaridir." }
+        },
+        "react-class": {
+            title: "React Class - Eski Komponentlar",
+            science: "Eski React loyihalarida komponentlar Class ko'rinishida yozilgan, hozirda esa Funksional komponentlar standartdir.",
+            analogy: " O'xshatish: Eski tugmali telefonlar va hozirgi sensorli smartfonlar.",
+            code: `class App extends React.Component {\n  render() {\n    return <h1>Class komponent!</h1>;\n  }\n}`,
+            quiz: { question: "Class komponentda UI qaytaruvchi majburiy metod qaysi?", options: ["constructor", "render", "componentDidMount", "useState"], correct: 1, explain: "render() metodi HTML/JSX qaytaradi." }
+        },
+        "react-props": {
+            title: "React Props - Tashqi Qiymatlar",
+            science: "Props - ota komponentdan bola komponentga uzatiladigan o'zgarmas ma'lumotlar to'plamidir.",
+            analogy: " O'xshatish: Pochta orqali kelgan sovg'a.",
+            code: `function Bola(props) {\n  return <p>Rang: {props.color}</p>;\n}`,
+            quiz: { question: "Props o'zgartirilishi mumkinmi?", options: ["Ha", "Yo'q (Read-Only)", "Faqat funksiya bo'lsa", "Faqat son bo'lsa"], correct: 1, explain: "Props mutlaqo o'zgarmas (immutable) hisoblanadi." }
+        },
+        "react-props-destructuring": {
+            title: "React Props Destructuring",
+            science: "Props obyektini qisqartirib, kerakli o'zgaruvchilarni to'g'ridan-to'g'ri argument qismida ajratib olish usuli.",
+            analogy: " O'xshatish: Qutini ochib, ichidagi hamyonni silliqgina sug'urib olish.",
+            code: `function User({ name, age }) {\n  return <h1>{name} - {age} yoshda</h1>;\n}`,
+            quiz: { question: "Destructuring qaysi qavs orqali qilinadi?", options: ["[]", "{}", "()", "<>"], correct: 1, explain: "Obyekt elementlari jingalovchi qavs bilan dekonstruksiya qilinadi." }
+        },
+        "react-props-children": {
+            title: "React Props Children - Ichki Elementlar",
+            science: "Komponent teglari orasiga yozilgan har qanday kontent `props.children` orqali qabul qilinadi.",
+            analogy: " O'xshatish: Konvert ichidagi xat.",
+            code: `function Box({ children }) {\n  return <div class="box">{children}</div>;\n}`,
+            quiz: { question: "Komponent teglari orasidagi kontent qanday olinadi?", options: ["props.content", "props.children", "props.inside", "props.value"], correct: 1, explain: "Maxsus props.children atributi orqali yuklanadi." }
+        },
+        "react-events": {
+            title: "React Events - Voqealar",
+            science: "React-da voqealar camelCase (onClick, onChange) ko'rinishida yoziladi va funksiya uzatiladi.",
+            analogy: " O'xshatish: Qo'ng'iroq tugmasini bosganda signal chalinishi.",
+            code: `function App() {\n  return <button onClick={() => alert('Bosildi!')}>Bos</button>;\n}`,
+            quiz: { question: "React-da klik voqeasi qanday yoziladi?", options: ["onclick", "onClick", "click", "on-click"], correct: 1, explain: "React-da camelCase qoidasiga ko'ra onClick bo'ladi." }
+        },
+        "react-conditionals": {
+            title: "React Conditionals - Shartli Render",
+            science: "Ma'lum bir shart bajarilgandagina ma'lum bir UI qismini ko'rsatish texnikasi.",
+            analogy: " O'xshatish: Shaxsiy kabinetga faqat login qilganlar kira olishi.",
+            code: `function App({ isLoaded }) {\n  return <div>{isLoaded && <p>Yuklandi!</p>}</div>;\n}`,
+            quiz: { question: "Faqat True bo'lganda elementni ko'rsatish uchun qaysi operator qulay?", options: ["||", "&&", "? :", "if"], correct: 1, explain: "And (&&) operatori qisqa shartlar uchun mukammaldir." }
+        },
+        "react-lists": {
+            title: "React Lists - Ro'yxatlar va Key",
+            science: "Massivlarni JSX-da render qilish uchun `map()` metodi ishlatiladi va har bir elementga unikal `key` atributi berilishi shart.",
+            analogy: " O'xshatish: Maktabda har bir o'quvchining jurnalda o'z tartib raqami (ID) bo'lishi.",
+            code: `const mevalar = ['Olma', 'Banan'];\n// mevalar.map((m, i) => <li key={i}>{m}</li>)`,
+            quiz: { question: "Ro'yxat elementlariga nega 'key' kerak?", options: ["Chiroyli bo'lishi uchun", "React o'zgarishlarni tez aniqlashi uchun", "CSS ulash uchun", "Xavfsizlik uchun"], correct: 1, explain: "Key atributi Virtual DOM-ga elementlarni tanib olishga yordam beradi." }
+        },
+        "react-forms": {
+            title: "React Forms - Inputlar bilan ishlash",
+            science: "React-da formalar 'Controlled Components' (boshqariladigan komponentlar) yordamida, state orqali nazorat qilinadi.",
+            analogy: " O'xshatish: Haydovchi rulni qayerga bursa, g'ildirak o'sha tomonga burilishi.",
+            code: `const [text, setText] = React.useState('');\n// <input value={text} onChange={e => setText(e.target.value)} />`,
+            quiz: { question: "Input qiymati qanday nazorat qilinadi?", options: ["State va onChange orqali", "Faqat CSS orqali", "innerHTML bilan", "Hech qanday"], correct: 0, explain: "State va onChange yordamida input to'liq boshqariladi." }
+        },
+        "react-forms-submit": {
+            title: "React Forms Submit - Jo'natish",
+            science: "Forma jo'natilganda sahifa qayta yuklanib ketmasligi uchun `e.preventDefault()` metodi chaqiriladi.",
+            analogy: " O'xshatish: Poyezd yo'lga chiqishidan oldin stop-kranni tekshirish.",
+            code: `const onSubmit = (e) => {\n  e.preventDefault();\n  alert('Yuborildi!');\n};`,
+            quiz: { question: "Sahifa yangilanishini to'xtatuvchi metod qaysi?", options: ["e.stop()", "e.preventDefault()", "e.clear()", "window.close()"], correct: 1, explain: "preventDefault brauzerning standart harakatini bekor qiladi." }
+        },
+        "react-textarea": {
+            title: "React Textarea - Katta Matnlar",
+            science: "React-da textarea tegi ham xuddi oddiy input kabi `value` atributi orqali boshqariladi.",
+            analogy: " O'xshatish: Bloknotga uzun xat yozish.",
+            code: `<textarea value={matn} onChange={e => setMatn(e.target.value)} />`,
+            quiz: { question: "Reactda textarea qiymati qayerga yoziladi?", options: ["Teglar orasiga", "value atributiga", "placeholderga", "Hech qayerga"], correct: 1, explain: "React-da u ham value atributi orqali ishlaydi." }
+        },
+        "react-select": {
+            title: "React Select - Tanlovlar",
+            science: "Select tegi tanlangan option qiymatini o'zining `value` atributida saqlaydi.",
+            analogy: " O'xshatish: Restoran menyusidan bitta taom tanlash.",
+            code: `<select value={meva} onChange={e => setMeva(e.target.value)}>\n  <option value="olma">Olma</option>\n</select>`,
+            quiz: { question: "Select-da o'zgarishni qaysi event ushlaydi?", options: ["onClick", "onChange", "onHover", "onSubmit"], correct: 1, explain: "Qiymat o'zgarganda onChange ishga tushadi." }
+        },
+        "react-multiple-inputs": {
+            title: "React Multiple Inputs - Ko'p Inputlar",
+            science: "Bitta obyekt shaklidagi state va inputning `name` atributi orqali bir nechta inputlarni bitta funksiyada boshqarish mumkin.",
+            analogy: " O'xshatish: Bitta pult bilan uydagi hamma chiroqlarni boshqarish.",
+            code: `const handleChange = (e) => {\n  setForm({...form, [e.target.name]: e.target.value});\n};`,
+            quiz: { question: "Ko'p inputlarni bitta stateda saqlashda JS ning qaysi operatori yordam beradi?", options: ["Spread operator (...)", "typeof", "delete", "instanceof"], correct: 0, explain: "Spread operator eski qiymatlarni saqlab qolishga xizmat qiladi." }
+        },
+        "react-checkbox": {
+            title: "React Checkbox - Bayroqchalar",
+            science: "Checkbox qiymatini aniqlash uchun `e.target.value` emas, `e.target.checked` (true/false) ishlatiladi.",
+            analogy: " O'xshatish: Shartnomaga rozilik belgisi qo'yish.",
+            code: `<input type="checkbox" checked={rozimi} onChange={e => setRozimi(e.target.checked)} />`,
+            quiz: { question: "Checkbox holati qaysi atributdan olinadi?", options: ["value", "checked", "selected", "type"], correct: 1, explain: "e.target.checked orqali uning bosilgan yoki bosilmagani aniqlanadi." }
+        },
+        "react-radio": {
+            title: "React Radio - Tanlov Tugmalari",
+            science: "Radio tugmalari guruhi bir xil `name` atributiga ega bo'lishi kerak, shunda ulardan faqat bittasini tanlab bo'ladi.",
+            analogy: " O'xshatish: Test savolida faqat bitta to'g'ri javobni belgilash.",
+            code: `<input type="radio" name="jins" value="erkak" /> Erkak`,
+            quiz: { question: "Radio tugmalar guruhini birlashtiruvchi atribut qaysi?", options: ["id", "class", "name", "value"], correct: 2, explain: "Bir xil 'name' atributli radiolardan faqat bittasi tanlanadi." }
+        },
+        "react-portals": {
+            title: "React Portals - Portal Tizimi",
+            science: "Portallar komponentni HTML iyerarxiyasidan tashqaridagi qismga render qilish imkonini beravit. Modallar uchun juda qulay.",
+            analogy: " O'xshatish: Maxfiy tunnel orqali boshqa xonaga o'tib qolish.",
+            code: `ReactDOM.createPortal(<Modal />, document.getElementById('modal-root'))`,
+            quiz: { question: "Portallar asosan nima uchun ishlatiladi?", options: ["Ma'lumot saqlash", "Modal va Popup oynalar qurish", "Animatsiya", "Router qurish"], correct: 1, explain: "Modallarni DOM iyerarxiyasi tepasiga chiqarish uchun daho yechim." }
+        },
+        "react-suspense": {
+            title: "React Suspense - Kutish Rejimi",
+            science: "Katta komponentlar yuklanayotgan vaqtda foydalanuvchiga yuklanish holatini ko'rsatib turish mexanizmi.",
+            analogy: " O'xshatish: Kompyuter yoqilayotganda aylanib turadigan yuklanish belgisi.",
+            code: `<React.Suspense fallback={<div>Yuklanmoqda...</div>}>\n  <KattaKomponent />\n</React.Suspense>`,
+            quiz: { question: "Suspense tarkibidagi 'fallback' nima qabul qiladi?", options: ["Faqat matn", "Kutish vaqtida ko'rinadigan JSX element", "Hech narsa", "API manzili"], correct: 1, explain: "Fallback yuklanish tugaguncha ekranda turadigan UI hisoblanadi." }
+        },
+        "react-css-styling": {
+            title: "React CSS Styling - Stillar",
+            science: "React-da inline uslublar obyekt ko'rinishida beriladi va CSS xususiyatlari camelCase formatida yoziladi.",
+            analogy: " O'xshatish: Kostyum tanlash va uni to'g'ri moslash.",
+            code: `<div style={{ backgroundColor: 'red', fontSize: '14px' }}>Matin</div>`,
+            quiz: { question: "React inline css-da 'font-size' qanday yoziladi?", options: ["font-size", "fontsize", "fontSize", "Font-Size"], correct: 2, explain: "JS obyekt kalitlari camelCase formatida yozilishi shart." }
+        },
+        "react-css-modules": {
+            title: "React CSS Modules - Modulli CSS",
+            science: "CSS faylini modul sifatida import qilib, klass nomlari to'qnashib ketishini (global konflikt) oldini olish texnikasi.",
+            analogy: " O'xshatish: Bir xil ismli odamlarga chalkashmaslik uchun familiya qo'shib chaqirish.",
+            code: `import styles from './Button.module.css';\n// <button className={styles.myBtn}>Tugma</button>`,
+            quiz: { question: "CSS Modules klass nomlarini nima qiladi?", options: ["O'zgartirmaydi", "Avtomatik unikal (tasodifiy) nomga o'giraadi", "O'chirib tashlaydi", "Sassga o'tkazadi"], correct: 1, explain: "U klass nomlariga tasodifiy hash qo'shib, unikal qiladi." }
+        },
+        "react-css-in-js": {
+            title: "React CSS in JS - Styled Components",
+            science: "CSS kodlarini to'g'ridan-to'g'ri JavaScript fayllar ichida, dinamik propslar asosida yozish texnologiyasi.",
+            analogy: " O'xshatish: Rangini o'zgartira oladigan aqlli kiyim.",
+            code: `// const StyledBtn = styled.button\`background: \${props => props.primary ? 'blue' : 'gray'}\`;`,
+            quiz: { question: "CSS in JS nima imkoniyatini beradi?", options: ["Faqat HTML yozish", "CSS ichida React propslaridan foydalanish", "Tezlikni pasaytirish", "Fayllarni yashirish"], correct: 1, explain: "Propslar orqali CSS stillarini dinamik o'zgartirish mumkin." }
+        },
+        "react-router": {
+            title: "React Router - Sahifalar Navigatsiyasi",
+            science: "React-da bir nechta sahifalararo o'tishni sahifa yangilanmasdan (SPA) boshqarish uchun eng mashhur kutubxona.",
+            analogy: " O'xshatish: Uy ichidagi xonalarga eshiklar orqali kirib-chiqish.",
+            code: `<BrowserRouter>\n  <Routes>\n    <Route path="/" element={<Home />} />\n  </Routes>\n</BrowserRouter>`,
+            quiz: { question: "React Router qanday ilovalar qurishga yordam beradi?", options: ["Multi Page Application", "Single Page Application (SPA)", "Faqat Mobil ilova", "Desktop ilova"], correct: 1, explain: "Sahifani qayta yuklamaydigan SPA ilovalar qurish uchun xizmat qiladi." }
+        },
+        "react-transitions": {
+            title: "React Transitions - Silliq o'tishlar",
+            science: "useTransition huki orqali og'ir render harakatlarini ikkinchi darajali qilib, asosiy UI qotib qolmasligini ta'minlash mumkin.",
+            analogy: " O'xshatish: Kompyuter fonda yuklash qilayotganda siz bemalol kino ko'rib o'tirishingiz.",
+            code: `const [isPending, startTransition] = React.useTransition();`,
+            quiz: { question: "useTransition maqsadi nima?", options: ["Animatsiya qo'shish", "UI bloklanib qolishini oldini olish", "API-ga ulanish", "Ma'lumot o'chirish"], correct: 1, explain: "U og'ir hisob-kitoblarni fonga o'tkazib, UI silliqligini saqlaydi." }
+        },
+        "react-forward-ref": {
+            title: "React Forward Ref - Refni Uzatish",
+            science: "forwardRef ota komponentdagi ref havolasini bola komponent ichidagi HTML elementga xavfsiz yetkazib beradi.",
+            analogy: " O'xshatish: Eshik kalitini pastki qavatdagi qo'shningizga uzatib yuborish.",
+            code: `const MyInput = React.forwardRef((props, ref) => (\n  <input ref={ref} {...props} />\n));`,
+            quiz: { question: "forwardRef nima vazifani bajaradi?", options: ["Props uzatadi", "Ref havolasini bola komponentga o'tkazadi", "State yaratadi", "Xatolarni ushlaydi"], correct: 1, explain: "To'g'ri, u refni pastga (bolaga) yo'naltiradi." }
+        },
+        "react-hoc": {
+            title: "React HOC - High Order Components",
+            science: "HOC - argument sifatida komponent qabul qilib, unga yangi xususiyatlar qo'shilgan yangi komponent qaytaruvchi funksiyadir.",
+            analogy: " O'xshatish: Oddiy odamga superqahramon kiyimini kiygizerib, unga uchish qobiliyatini berish.",
+            code: `function bironHOC(Komponent) {\n  return props => <Komponent {...props} secret="123" />;\n}`,
+            quiz: { question: "HOC argument sifatida nima qabul qiladi?", options: ["Faqat string", "Komponent", "Massiv", "Hech narsa"], correct: 1, explain: "HOC komponentlarni qayta ishlovchi oliy tartibli funksiyadir." }
+        },
+        "react-sass": {
+            title: "React Sass - Kuchaytirilgan CSS",
+            science: "Sass (SCSS) yordamida o'zgaruvchilar, nested (ichma-ich) stillar va mixinlardan foydalanib mukammal dizayn yozish mumkin.",
+            analogy: " O'xshatish: Oddiy qalam o'rniga ko'p funksiyali elektron planshetda chizish.",
+            code: `.box {\n  background: red;\n  h1 { color: blue; }\n}`,
+            quiz: { question: "Sass nima?", options: ["JS kutubxonasi", "CSS preprotsessori", "Ma'lumotlar bazasi", "React huki"], correct: 1, explain: "Sass CSS kodini sodda va kuchli yozishga imkon beruvchi preprotsessordir." }
+        }
+    },
+    "REACT HOOKS": {
+        "hooks-what": {
+            title: "What is Hooks? - Huklar nima?",
+            science: "Huklar - funksional komponentlarda state va boshqa React xususiyatlaridan foydalanish uchun yaratilgan maxsus funksiyalardir.",
+            analogy: " O'xshatish: Oddiy velosipedga motor o'rnatib, uni skuterga aylantirish.",
+            code: `// Huklar har doim 'use' so'zi bilan boshlanadi.\n// Masalan: useState, useEffect`,
+            quiz: { question: "Huklar qaysi komponentlarda ishlatiladi?", options: ["Faqat Class-da", "Faqat Funksional komponentlarda", "HTML ichida", "CSS ichida"], correct: 1, explain: "Huklar faqat funksional komponentlar uchun mo'ljallangan." }
+        },
+        "react-usestate": {
+            title: "React useState - Mahalliy Holat",
+            science: "useState komponent ichida o'zgaruvchan ma'lumotlarni saqlash va ular o'zgarganda UIni avtomat yangilash uchun ishlatiladi.",
+            analogy: " O'xshatish: Hisoblagich tablosi.",
+            code: `const [count, setCount] = React.useState(0);`,
+            quiz: { question: "useState qanday qiymat qaytaradi?", options: ["Obyekt", "Massiv", "String", "Number"], correct: 1, explain: "U [qiymat, setterFunksiya] ko'rinishidagi massiv qaytaradi." }
+        },
+        "react-useeffect": {
+            title: "React useEffect - Hayotiy Sikl",
+            science: "API so'rovlar, obunalar va DOM-ni to'g'ridan-to'g'ri o'zgartirish kabi yonaki ta'sirlarni boshqarish huki.",
+            analogy: " O'xshatish: Sahna ortidagi chiroqchi buyruq kelganda chiroqni yoqishi.",
+            code: `React.useEffect(() => {\n  console.log('Render bo\\'ldi');\n}, []);`,
+            quiz: { question: "Bo'sh massiv [] berilsa useEffect necha marta ishlaydi?", options: ["Har renderda", "Faqat 1 marta (Mount bo'lganda)", "Hech qachon", "10 marta"], correct: 1, explain: "Bo'sh massiv komponent ilk bor ekranga chiqqanda 1 marta ishlashini anglatadi." }
+        },
+        "react-usecontext": {
+            title: "React useContext - Global State",
+            science: "Props-drilling muammosini hal qibly, ma'lumotni global ulashish huki.",
+            analogy: " O'xshatish: Radiostansiya to'lqin tarqatadi, hamma uylar bir vaqtda tinglaydi.",
+            code: `const ThemeContext = React.createContext('dark');\nconst theme = React.useContext(ThemeContext);`,
+            quiz: { question: "useContext nima uchun kerak?", options: ["Animatsiya uchun", "Props-drilling dan qutulish", "API ulash uchun", "CSS yozish uchun"], correct: 1, explain: "Global ma'lumotlarni oson tarqatish uchun xizmat qiladi." }
+        },
+        "react-useref": {
+            title: "React useRef - DOM ga Havola",
+            science: "HTML elementiga to'g'ridan-to'g'ri murojaat qilish yoki komponent qayta render bo'lganda ham o'zgarmas ma'lumot saqlash uchun ishlatiladi.",
+            analogy: " O'xshatish: Kitob sahifasiga xatchop qo'yib ketish.",
+            code: `const inputRef = React.useRef(null);\n// inputRef.current.focus();`,
+            quiz: { question: "useRef o'zgarganda komponent qayta render bo'ladimi?", options: ["Ha", "Yo'q", "Ba'zan", "Har doim"], correct: 1, explain: "useRef o'zgarganda komponent mutlaqo qayta render bo'lmaydi." }
+        },
+        "react-usereducer": {
+            title: "React useReducer - Murakkab State",
+            science: "useState-ning muqobili bo'lib, juda ko'p tarmoqli va murakkab holatlarni Redux uslubida boshqaradi.",
+            analogy: " O'xshatish: Korxonadagi barcha buyruqlarni tartibga soluvchi bosh direktor.",
+            code: `const [state, dispatch] = React.useReducer(reducer, { count: 0 });`,
+            quiz: { question: "useReducer-ga o'zgarish kiritish uchun qaysi funksiya chaqiriladi?", options: ["setState", "dispatch", "reducer", "push"], correct: 1, explain: "dispatch({type: 'ACTION_NAME'}) orqali o'zgarish yuborildi." }
+        },
+        "react-usecallback": {
+            title: "React useCallback - Funksiyani Keshlash",
+            science: "Komponent har safar render bo'lganda ichidagi funksiyalar qayta yaratilishini oldini olish uchun ularni xotirada keshlaydi.",
+            analogy: " O'xshatish: Har safar bir xil savol berilganda o'ylab o'tirmay, tayyor javob varag'ini ko'rsatish.",
+            code: `const cb = React.useCallback(() => { doSomething(); }, []);`,
+            quiz: { question: "useCallback nimani keshlaydi?", options: ["Obyektni", "Funksiya havolasini (reference)", "HTML elementni", "CSS-ni"], correct: 1, explain: "U funksiyaning o'zini qayta yaratilishidan himoya qiladi." }
+        },
+        "react-usememo": {
+            title: "React useMemo - Qiymatni Keshlash",
+            science: "Og'ir matematik hisob-kitoblar natijasini keshlab, keraksiz qayta hisoblashlardan xotirani tejaydi.",
+            analogy: " O'xshatish: Ko'paytirish jadvalini yodlab olib, darrov javob berish.",
+            code: `const hisob = React.useMemo(() => ogirHisob(son), [son]);`,
+            quiz: { question: "useMemo nimani keshlaydi?", options: ["Funksiyani", "Hisoblangan qiymat natijasini (value)", "Sass kodini", "Hech narsani"], correct: 1, explain: "U hisoblash natijasidan chiqqan qiymatni keshlab saqlaydi." }
+        },
+        "react-custom-hooks": {
+            title: "React Custom Hooks - Shaxsiy Huklar",
+            science: "Dasturchi o'zi qayta-qayta ishlatadigan mantiqni alohida shaxsiy huk qibly ajratishi mumkin.",
+            analogy: " O'xshatish: O'zingiz uchun maxsus ko'p funksiyali pichoq yasab olishingiz.",
+            code: `function useOynaOlchami() {\n  // Shaxsiy mantiq\n  return width;\n}`,
+            quiz: { question: "Shaxsiy huklar qaysi so'z bilan boshlanishi shart?", options: ["get", "use", "make", "react"], correct: 1, explain: "React qoidalariga ko'ra u ham 'use' bilan boshlanishi shart." }
+        }
+    },
+    "REACT CERT": {
+        "react-certificate": {
+            title: "React Certificate - Sertifikat",
+            science: "Kursni muvaffaqiyatli tugatganingizdan so'ng sizga React Core Enterprise bo'yicha maxsus raqamli sertifikat taqdim etiladi.",
+            analogy: " O'xshatish: Universitetni bitirib diplom olish.",
+            code: `function Certificate() {\n  return <h2>Tabriklaymiz! Sertifikat yuklab olishga tayyor.</h2>;\n}`,
+            quiz: { question: "Sertifikat olish uchun o'zlashtirish necha foiz bo'lishi kerak?", options: ["10%", "50%", "90% dan yuqori", "Farqi yo'q"], correct: 2, explain: "Platformada Senior darajasiga (90%+) chiqish kerak!" }
+        }
+    },
+    "REACT EXERCISES": {
+        "react-compiler": {
+            title: "React Compiler - Yangi Era",
+            science: "React 19 bilan birga keladigan React Compiler avtomatik ravishda memoizatsiyani o'zi bajaradi.",
+            analogy: " O'xshatish: Mexanik vites qutisidan avtomat vites qutisiga o'tgan mashina.",
+            code: `// Endi qo'lda useMemo yozish shart emas!`,
+            quiz: { question: "React Compiler nima ish qiladi?", options: ["Kodlarni o'chiradi", "Avtomatik memoizatsiya qiladi", "Faqat CSS tekshiradi", "Serverni yoqadi"], correct: 1, explain: "U dasturchi o'rniga kodni optimizatsiya qiladi." }
+        },
+        "react-quiz": {
+            title: "React Quiz - Yakuniy Imtihon",
+            science: "Barcha boblar bo'yicha to'plangan test savollari sizning bilimingizni yakuniy sinovdan o'tkazadi.",
+            analogy: " O'xshatish: Katta chempionat final o'yini.",
+            code: `console.log("Imtihon topshirishga tayyorlaning!");`,
+            quiz: { question: "Imtihon topshirish foydalimi?", options: ["Albatta", "Yo'q", "Vaqtni yo'qotish", "Bilmadim"], correct: 0, explain: "Amaliyot va test bilimni mustahkamlaydi." }
+        },
+        "react-exercises": {
+            title: "React Exercises - Amaliy Mashqlar",
+            science: "Kod yozish ko'nikmasini oshirish uchun va topshiriqlar to'plami.",
+            analogy: " O'xshatish: Sport zalidagi har kunlik mashqlar.",
+            code: `// Mashq: Berilgan propsni ekranga chiqaring.`,
+            quiz: { question: "Mashqlar nima uchun kerak?", options: ["Vaqt o'tkazish", "Tajriba va ko'nikma uchun", "Dizayn uchun", "O'yin"], correct: 1, explain: "Ko'p kod yozgan dasturchi tajribali bo'ladi." }
+        },
+        "react-syllabus": {
+            title: "React Syllabus - O'quv Rejasi",
+            science: "Kurs tarkibi va qaysi texnologiyalar o'rgatilishining to'liq xaritasi.",
+            analogy: " O'xshatish: Sayohatga chiqishdan oldingi marshrut xaritasi.",
+            code: `const haftalar = ["Hafta 1: JSX", "Hafta 2: Hooks"];`,
+            quiz: { question: "Syllabus nima?", options: ["O'quv rejasi", "Kutubxona nomi", "Xatolik", "O'zgaruvchi"], correct: 0, explain: "Syllabus - bu o'quv dasturi rejasi." }
+        },
+        "react-study-plan": {
+            title: "React Study Plan - Shaxsiy Grafika",
+            science: "Muvaffaqiyatli o'rganish uchun kuniga kamida 2 soat vaqt ajratish va tizimli reja tuzish tavsiya etiladi.",
+            analogy: " O'xshatish: Har kuni bir xil vaqtda ovqatlanish tartibi.",
+            code: `const plan = "Har kuni 2 soat praktika";`,
+            quiz: { question: "Samarali reja kaliti nima?", options: ["Muntazamlik (Konsistentlik)", "Bir kunda 20 soat o'qish", "Kutish", "Tashlab qo'yish"], correct: 0, explain: "Har kuni oz-ozdan bo'lsa ham muntazam o'qish muhim." }
+        },
+        "react-server": {
+            title: "React Server Components (RSC)",
+            science: "Komponentlarni to'g'ridan-to'g'ri serverda render qibly, brauzerga tayyor HTML va minimal JS yuborish texnologiyasi.",
+            analogy: " O'xshatish: Ovqatni restoranda pishirib, uyga tayyor holda yetkazib berish.",
+            code: `// Faqat serverda ishlovchi komponentlar\nasync function ServerComp() {}`,
+            quiz: { question: "RSC qayerda render bo'ladi?", options: ["Brauzerda", "Serverda", "Telefonda", "Fleshkada"], correct: 1, explain: "Nomi aytib turganidek, u server tarafda render bo'ladi." }
+        },
+        "react-interview-prep": {
+            title: "React Interview Prep - Suhbatga Tayyorgarlik",
+            science: "Ishga kirish suhbatlarida eng ko'p beriladigan texnik savollar va ularning professional javoblari.",
+            analogy: " O'xshatish: Imtihondan oldin bilet savollarini ko'rib chiqish.",
+            code: `const savol = "Diffing algoritmi nima?";`,
+            quiz: { question: "Suhbatda nima muhim?", options: ["Nazoriya", "Amaliy misollar bilan tushuntirish", "Jim o'tirish", "Tez gapirish"], correct: 1, explain: "Bilimni amaliy misollar bilan ko'rsatish eng yaxshi yechim." }
+        },
+        "react-bootcamp": {
+            title: "React Bootcamp - Intensiv Kurs",
+            science: "Qisqa muddat ichida to'liq amaliy loyihalar qurishni o'rgatuvchi amaliy marafon.",
+            analogy: " O'xshatish: Harbiy tayyorgarlik lageri.",
+            code: `console.log("Real loyihalar ustida ishlash boshlandi!");`,
+            quiz: { question: "Bootcamp maqsadi nima?", options: ["Kitob o'qish", "Real loyihalar bilan portfolioni boyitish", "O'yin o'ynash", "Hordiq"], correct: 1, explain: "Tayyor loyihalar yaratib, portfolioni boyitish asosiy maqsaddir." }
+        }
+    }
+};
+
+// --- Mobil menyu boshqaruvi (Dastur oxiriga qo'shing) ---
+document.addEventListener("DOMContentLoaded", () => {
+    const menuToggleBtn = document.getElementById("menu-toggle-btn");
+    if (menuToggleBtn) {
+        menuToggleBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            document.body.classList.toggle("sidebar-open");
+        });
+    }
+    // Ekran bosinganda menyuni yopish
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".sidebar-navigation") && !e.target.closest("#menu-toggle-btn")) {
+            document.body.classList.remove("sidebar-open");
+        }
+    });
+    // Hash o'zgarganda (Mavzu tanlanganda) menyuni yopish
+    window.addEventListener("hashchange", () => {
+        document.body.classList.remove("sidebar-open");
+    });
+});
+// --- 2. GLOBAL STATE ---
+let activePageHash = localStorage.getItem("mega_active_hash") || "react-home";
+let solvedLessons = JSON.parse(localStorage.getItem("mega_solved_lessons")) || [];
+let monacoEditorInstance = null; // Monaco nusxasini saqlash uchun global o'zgaruvchi
+
+const menuContainer = document.getElementById("sidebar-menu-container");
+const renderViewport = document.getElementById("render-viewport");
+const fillBar = document.getElementById("fill-bar");
+const globalPercentageText = document.getElementById("global-percentage");
+const rankBadge = document.getElementById("rank-badge");
+
+// --- 3. MASLAHAT #1: ASINXRON SERVER EMULATSIYASI (ARCHITECTURE UPDATE) ---
+// Ma'lumotlarni to'g'ridan-to'g'ri obyektdan yuklamasdan, xuddi kelajakda React API darslaridek asinxron chaqiramiz
+async function fetchLessonData(hash) {
+    // 150ms lik sun'iy tarmoq kechikishi (loading effekti silliq chiqishi uchun)
+    await new Promise(resolve => setTimeout(resolve, 150));
+    for (let cat in megaAcademyDatabase) {
+        if (megaAcademyDatabase[cat][hash]) return megaAcademyDatabase[cat][hash];
+    }
+    return null;
+}
+
+// --- 4. INITIALIZATION ---
+function initMegaAcademy() {
+    buildCategorizedSidebar();
+    handleRouting();
+    triggerAsyncPageLoad(activePageHash);
+
+    window.addEventListener("hashchange", () => {
+        const currentHash = window.location.hash.replace("#/", "");
+        if (currentHash) {
+            activePageHash = currentHash;
+            localStorage.setItem("mega_active_hash", currentHash);
+            triggerAsyncPageLoad(currentHash);
+            updateSidebarActiveState();
+        }
+    });
+}
+
+// Sahifani xavfsiz va asinxron yuklash boshqaruvchisi
+async function triggerAsyncPageLoad(hash) {
+    renderViewport.innerHTML = `<div class="page-wrapper"><p style="color:var(--react-cyan); font-weight:600; padding:20px;">API orqali dars yuklanmoqda...</p></div>`;
+    const pageData = await fetchLessonData(hash);
+    if (pageData) {
+        loadPageContent(pageData, hash);
+    } else {
+        renderViewport.innerHTML = `<div class="page-wrapper"><h1>Mavzu topilmadi</h1></div>`;
+    }
+}
+
+// --- 5. SIDEBAR LOGIC ---
+function buildCategorizedSidebar() {
+    menuContainer.innerHTML = "";
+    for (let categoryName in megaAcademyDatabase) {
+        const groupDiv = document.createElement("div");
+        groupDiv.className = "category-group";
+        
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "category-title";
+        titleDiv.textContent = categoryName;
+        groupDiv.appendChild(titleDiv);
+        
+        for (let pageKey in megaAcademyDatabase[categoryName]) {
+            const page = megaAcademyDatabase[categoryName][pageKey];
+            const link = document.createElement("a");
+            link.href = `#/${pageKey}`;
+            link.id = `link-${pageKey}`;
+            link.className = `sidebar-link ${pageKey === activePageHash ? 'active' : ''}`;
+            if (solvedLessons.includes(pageKey)) link.classList.add("done");
+            
+            link.innerHTML = `<span>${page.title.split(" - ")[0]}</span>`;
+            groupDiv.appendChild(link);
+        }
+        menuContainer.appendChild(groupDiv);
+    }
+    calculateMetrics();
+}
+
+function updateSidebarActiveState() {
+    document.querySelectorAll(".sidebar-link").forEach(el => el.classList.remove("active"));
+    const activeEl = document.getElementById(`link-${activePageHash}`);
+    if (activeEl) activeEl.classList.add("active");
+}
+
+// --- 6. RENDER CONTENT + MASLAHAT #2: PRISM.JS SINTAKSISINI INTEGRATSIYA QILISH ---
+function loadPageContent(page, hash) {
+    renderViewport.innerHTML = `
+        <div class="page-wrapper">
+            <div class="page-title-block">
+                <h1>${page.title}</h1>
+            </div>
+
+            <div class="science-box">
+                <h3> Ilmiy / Texnik Tushuntirish</h3>
+                <p style="line-height: 1.7; font-size: 15px;">${page.science}</p>
+                <div class="analogy-blockquote">${page.analogy}</div>
+            </div>
+
+            <div class="lab-box">
+                <h3> Amaliy Laboratoriya Kodi</h3>
+                <div class="code-header">
+                    <span style="color: #9ca3af; font-size: 12px; font-weight: 600;">React JSX</span>
+                    <div>
+                        <button class="copy-btn" onclick="copyCode(this)"> Nusxa olish</button>
+                        <button class="copy-btn" style="background:var(--react-cyan); color:#000; margin-left:10px;" onclick="openPlayground('${escapeJsString(page.code)}')"> Jonli Sinash</button>
+                    </div>
+                </div>
+                <pre style="margin:0; border-radius:0 0 8px 8px;"><code class="language-jsx" id="current-code-block">${escapeHtmlHTML(page.code)}</code></pre>
+            </div>
+
+            <div class="quiz-box" id="quiz-anchor">
+                <h3>Interaktiv Bilim Sinovi</h3>
+                <h4 style="font-size: 16px; margin-bottom: 15px;">${page.quiz.question}</h4>
+                <div class="answers-stack" id="options-viewport"></div>
+                <div id="quiz-status-feedback" style="margin-top: 15px; font-weight: 600;"></div>
+                <div class="hidden" id="next-step-trigger" style="margin-top: 20px;">
+                    <button class="nav-action-btn" id="go-next-node">Keyingi Mavzuga O'tish 🚀</button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Prism kutubxonasi yuklangan bo'lsa kodni chiroyli bo'yaydi
+    if (typeof Prism !== 'undefined') {
+        Prism.highlightElement(document.getElementById("current-code-block"));
+    }
+
+    renderQuizModule(page.quiz, hash);
+}
+
+// --- 7. QUIZ LOGIC ---
+function renderQuizModule(quiz, hash) {
+    const optionsViewport = document.getElementById("options-viewport");
+    const feedback = document.getElementById("quiz-status-feedback");
+    const triggerBox = document.getElementById("next-step-trigger");
+    const btnNext = document.getElementById("go-next-node");
+
+    quiz.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-btn";
+        btn.textContent = opt;
+
+        btn.addEventListener("click", () => {
+            const allBtns = optionsViewport.querySelectorAll(".quiz-btn");
+            allBtns.forEach(b => b.style.pointerEvents = "none");
+
+            if (idx === quiz.correct) {
+                btn.classList.add("correct-ans");
+                feedback.style.color = "var(--success-green)";
+                feedback.innerHTML = ` To'g'ri! ${quiz.explain}`;
+                
+                if (!solvedLessons.includes(hash)) {
+                    solvedLessons.push(hash);
+                    localStorage.setItem("mega_solved_lessons", JSON.stringify(solvedLessons));
+                }
+                const sidebarLink = document.getElementById(`link-${hash}`);
+                if (sidebarLink) sidebarLink.classList.add("done");
+                calculateMetrics();
+                triggerBox.classList.remove("hidden");
+            } else {
+                btn.classList.add("wrong-ans");
+                allBtns[quiz.correct].classList.add("correct-ans");
+                feedback.style.color = "var(--danger-red)";
+                feedback.innerHTML = " Noto'g'ri javob. To'g'ri variant yashil rangda yondi.";
+                triggerBox.classList.remove("hidden");
+            }
+        });
+        optionsViewport.appendChild(btn);
+    });
+
+    btnNext.addEventListener("click", () => {
+        const allKeys = [];
+        for (let cat in megaAcademyDatabase) allKeys.push(...Object.keys(megaAcademyDatabase[cat]));
+        const curIdx = allKeys.indexOf(hash);
+        if (curIdx < allKeys.length - 1) window.location.hash = `#/${allKeys[curIdx + 1]}`;
+    });
+}
+
+function calculateMetrics() {
+    let total = 0;
+    for (let cat in megaAcademyDatabase) total += Object.keys(megaAcademyDatabase[cat]).length;
+    const percent = Math.round((solvedLessons.length / total) * 100);
+    if (fillBar) fillBar.style.width = `${percent}%`;
+    if (globalPercentageText) globalPercentageText.textContent = `${percent}% O'zlashtirildi`;
+
+    if (rankBadge) {
+        if (percent < 50) { rankBadge.textContent = "Junior"; rankBadge.style.color = "var(--react-cyan)"; }
+        else if (percent < 90) { rankBadge.textContent = "Middle"; rankBadge.style.color = "var(--warning-amber)"; }
+        else { rankBadge.textContent = "Senior"; rankBadge.style.color = "var(--success-green)"; }
+    }
+}
+
+// --- 8. THEME SWITCHER LOGIC ---
+const themeToggle = document.getElementById("theme-toggle");
+if (themeToggle) {
+    const savedTheme = localStorage.getItem("mega_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeToggle.checked = savedTheme === "light";
+
+    themeToggle.addEventListener("change", (e) => {
+        const newTheme = e.target.checked ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", newTheme);
+        localStorage.setItem("mega_theme", newTheme);
+        // Agar monaco yoniq bo'lsa temani yangilash
+        if (monacoEditorInstance && typeof monaco !== 'undefined') {
+            monaco.editor.setTheme(newTheme === "light" ? "vs" : "vs-dark");
+        }
+    });
+}
+
+// --- 9. GLOBAL SEARCH LOGIC ---
+const searchInput = document.getElementById("global-search");
+const searchDropdown = document.getElementById("search-results");
+
+if (searchInput && searchDropdown) {
+    searchInput.addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        searchDropdown.innerHTML = "";
+        
+        if (query.length < 2) { searchDropdown.classList.add("hidden"); return; }
+
+        const results = [];
+        for (let cat in megaAcademyDatabase) {
+            for (let key in megaAcademyDatabase[cat]) {
+                const page = megaAcademyDatabase[cat][key];
+                if (page.title.toLowerCase().includes(query) || page.science.toLowerCase().includes(query)) {
+                    results.push({ key, title: page.title, cat });
+                }
+            }
+        }
+
+        if (results.length > 0) {
+            results.forEach(res => {
+                const div = document.createElement("div");
+                div.className = "search-item";
+                div.innerHTML = `<strong style="color:var(--react-cyan)">${res.cat}:</strong> ${res.title}`;
+                div.onclick = () => {
+                    window.location.hash = `#/${res.key}`;
+                    searchDropdown.classList.add("hidden");
+                    searchInput.value = "";
+                };
+                searchDropdown.appendChild(div);
+            });
+            searchDropdown.classList.remove("hidden");
+        } else {
+            searchDropdown.innerHTML = `<div class="search-item" style="color:var(--danger-red)">Topilmadi :(</div>`;
+            searchDropdown.classList.remove("hidden");
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-container")) searchDropdown.classList.add("hidden");
+    });
+}
+
+// --- 10. COPY CODE LOGIC ---
+window.copyCode = function(btn) {
+    const codeBlock = document.getElementById("current-code-block").innerText;
+    navigator.clipboard.writeText(codeBlock).then(() => {
+        const origText = btn.innerText;
+        btn.innerText = "Nusxalandi! ✓";
+        btn.style.background = "var(--success-green)";
+        setTimeout(() => { btn.innerText = origText; btn.style.background = "#374151"; }, 2000);
+    });
+};
+
+// --- 11. MASLAHAT #3: MONACO EDITOR JONLI INTEGRATSIYASI (PLAYGROUND UPGRADE) ---
+const modal = document.getElementById("playground-modal");
+const iframePreview = document.getElementById("live-preview-frame");
+const closeBtn = document.getElementById("close-playground");
+const runBtn = document.getElementById("run-code-btn");
+
+window.openPlayground = function(initialCode) {
+    if (!modal) return;
+    modal.classList.remove("hidden");
+
+    let editorTarget = document.getElementById("live-code-editor");
+    
+    // Agar eski textarea bo'lsa, uni Monaco uchun moslab div-ga aylantiramiz (Ehtiyotkorlik mexanizmi)
+    if (editorTarget && editorTarget.tagName === "TEXTAREA") {
+        const newDiv = document.createElement("div");
+        newDiv.id = "live-code-editor";
+        newDiv.style.height = "100%";
+        newDiv.style.minHeight = "350px";
+        newDiv.style.border = "1px solid #374151";
+        newDiv.style.borderRadius = "6px";
+        editorTarget.parentNode.replaceChild(newDiv, editorTarget);
+        editorTarget = newDiv;
+    }
+
+    // Monaco AMD yuklovchisini sozlash va ishga tushirish
+    if (typeof require !== 'undefined' && typeof monaco === 'undefined') {
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.39.0/min/vs' } });
+        require(['vs/editor/editor.main'], function() {
+            createOrUpdateMonaco(editorTarget, initialCode);
+        });
+    } else if (typeof monaco !== 'undefined') {
+        createOrUpdateMonaco(editorTarget, initialCode);
+    }
+};
+
+function createOrUpdateMonaco(targetElement, code) {
+    const currentGlobalTheme = document.documentElement.getAttribute("data-theme") === "light" ? "vs" : "vs-dark";
+    
+    if (!monacoEditorInstance) {
+        monacoEditorInstance = monaco.editor.create(targetElement, {
+            value: code,
+            language: 'javascript',
+            theme: currentGlobalTheme,
+            automaticLayout: true,
+            fontSize: 14,
+            minimap: { enabled: false },
+            roundedSelection: true,
+            scrollbar: { vertical: 'visible', horizontal: 'visible' }
+        });
+    } else {
+        monacoEditorInstance.setValue(code);
+    }
+    executeReactCode();
+}
+
+if (closeBtn) closeBtn.onclick = () => modal.classList.add("hidden");
+if (runBtn) runBtn.onclick = () => executeReactCode();
+
+function executeReactCode() {
+    // Kodni Monaco editoridan tortib olish, agar u yuklanmagan bo'lsa fallback qilish
+    const userCode = monacoEditorInstance ? monacoEditorInstance.getValue() : "";
+    if (!iframePreview) return;
+    
+    const doc = iframePreview.contentWindow.document;
+    doc.open();
+    doc.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <script src="https://unpkg.com/react@18/umd/react.development.js"><\/script>
+            <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"><\/script>
+            <script src="https://unpkg.com/@babel/standalone/babel.min.js"><\/script>
+            <style>
+                body { font-family: 'Inter', sans-serif; padding: 20px; color: #111827; margin:0; }
+                pre { background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 6px; overflow-x: auto; }
+            </style>
+        </head>
+        <body>
+            <div id="root"></div>
+            <script type="text/babel">
+                try {
+                    ${userCode}
+                    if (typeof App !== 'undefined') {
+                        const root = ReactDOM.createRoot(document.getElementById('root'));
+                        root.render(<App />);
+                    } else {
+                        document.getElementById('root').innerHTML = '<p style="color:#6b7280">⚠️ Diqqat: Kod ichida "function App() { ... }" topilmadi.</p>';
+                    }
+                } catch(err) {
+                    document.getElementById('root').innerHTML = '<h3>Sintaksis Xatolik:</h3><pre>' + err.message + '</pre>';
+                }
+            <\/script>
+        </body>
+        </html>
+    `);
+    doc.close();
+}
+
+// Yordamchi funksiyalar
+function escapeHtmlHTML(str) { return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function escapeJsString(str) { return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r'); }
+function handleRouting() { if (!window.location.hash) window.location.hash = `#/${activePageHash}`; else activePageHash = window.location.hash.replace("#/", ""); }
+
+document.addEventListener("DOMContentLoaded", initMegaAcademy);
+</script>
+<style>
+    /* --- GLOBAL VARIABLES --- */
+:root {
+    --bg-main: #0b0f19;
+    --bg-sidebar: #111827;
+    --bg-card: #1f2937;
+    --border-color: #374151;
+    --text-primary: #f3f4f6;
+    --text-muted: #9ca3af;
+    --code-bg: #030712;
+    --react-cyan: #06b6d4;
+    --success-green: #10b981;
+    --danger-red: #ef4444;
+    --warning-amber: #f59e0b;
+    --glass-bg: rgba(17, 24, 39, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] {
+    --bg-main: #f3f4f6;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --border-color: #d1d5db;
+    --text-primary: #111827;
+    --text-muted: #4b5563;
+    --code-bg: #e5e7eb;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- PREMIUM ULTRA MODERN HEADER --- */
+.app-header { 
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0 40px; 
+    height: 75px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: 1px solid var(--glass-border); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    transition: background-color 0.3s, border-color 0.3s;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.brand-zone { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand-zone h2 { font-size: 21px; font-weight: 700; white-space: nowrap; letter-spacing: -0.5px; }
+.brand-zone h2 span { color: var(--react-cyan); }
+
+/* REACT PULSE ANIMATION EFFECT */
+.react-icon-pulse {
+    width: 14px;
+    height: 14px;
+    background-color: var(--react-cyan);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 10px var(--react-cyan);
+}
+.react-icon-pulse::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--react-cyan);
+    border-radius: 50%;
+    animation: pulse 1.8s infinite ease-in-out;
+    left: 0; top: 0;
+}
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* NEW NAV LINK STYLES */
+.header-nav { display: flex; gap: 20px; }
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s, transform 0.2s;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--react-cyan);
+    background: rgba(6, 182, 212, 0.08);
+}
+
+/* MOBIL BURGER BUTTON */
+.menu-toggle-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+/* PROGRESS BAR */
+.academy-progress-wrapper { width: 220px; flex-shrink: 0; }
+.progress-info { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; margin-bottom: 6px; }
+.badge { background: rgba(6, 182, 212, 0.1); color: var(--react-cyan); padding: 2px 8px; border-radius: 4px; font-size: 10px; text-transform: uppercase; }
+.track-bar { width: 100%; background: var(--border-color); height: 5px; border-radius: 10px; overflow: hidden; }
+#fill-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--react-cyan), var(--success-green)); transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* SEARCH BAR */
+.search-container { position: relative; width: 260px; transition: width 0.3s; }
+.search-container:focus-within { width: 320px; }
+#global-search { width: 100%; padding: 9px 16px; border-radius: 20px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.15); color: var(--text-primary); outline: none; transition: all 0.2s; font-size: 13.5px; }
+#global-search:focus { border-color: var(--react-cyan); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15); background: var(--bg-main); }
+.search-dropdown { position: absolute; top: 48px; left: 0; width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; max-height: 280px; overflow-y: auto; z-index: 2000; box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
+.search-item { padding: 11px 16px; cursor: pointer; border-bottom: 1px solid var(--border-color); font-size: 13px; color: var(--text-primary); }
+.search-item:hover { background: rgba(6, 182, 212, 0.1); color: var(--react-cyan); }
+
+/* --- THEME SWITCHER --- */
+.theme-switch-wrapper { display: flex; align-items: center; }
+.theme-switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+.theme-switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border-color); transition: .3s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--react-cyan); }
+input:checked + .slider:before { transform: translateX(22px); }
+
+/* --- LAYOUT & SIDEBAR --- */
+.core-layout { display: flex; min-height: calc(100vh - 75px); position: relative; }
+.sidebar-navigation { 
+    width: 300px; 
+    background-color: var(--bg-sidebar); 
+    border-right: 1px solid var(--border-color); 
+    height: calc(100vh - 75px); 
+    position: sticky; 
+    top: 75px; 
+    transition: background-color 0.3s, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+    z-index: 90;
+}
+.sidebar-scroller { height: 100%; overflow-y: auto; padding: 25px 15px; }
+.sidebar-scroller::-webkit-scrollbar { width: 5px; }
+.sidebar-scroller::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+.category-group { margin-bottom: 25px; }
+.category-title { font-size: 11px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1.5px; font-weight: 700; margin-bottom: 12px; padding-left: 12px; }
+.sidebar-link { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; color: var(--text-primary); text-decoration: none; font-size: 13.5px; border-radius: 8px; margin-bottom: 5px; transition: all 0.2s; font-weight: 500; }
+.sidebar-link:hover { background-color: rgba(6, 182, 212, 0.06); color: var(--react-cyan); }
+.sidebar-link.active { background-color: rgba(6, 182, 212, 0.12); color: var(--react-cyan); font-weight: 600; box-shadow: inset 3px 0 0 var(--react-cyan); }
+.sidebar-link.done::after { content: "✓"; color: var(--success-green); font-weight: bold; }
+
+/* --- CONTENT VIEWPORT --- */
+.content-viewport { flex: 1; padding: 50px 40px; max-width: 1000px; margin: 0 auto; width: 100%; overflow-x: hidden; }
+.page-wrapper { animation: fadeIn 0.30s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.page-title-block { margin-bottom: 35px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+.page-title-block h1 { font-size: 32px; font-weight: 800; tracking: -0.5px; }
+
+.science-box, .lab-box, .quiz-box { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; margin-bottom: 30px; }
+.science-box h3, .lab-box h3, .quiz-box h3 { font-size: 18px; margin-bottom: 14px; color: var(--react-cyan); font-weight: 600; }
+.analogy-blockquote { background: rgba(245, 158, 11, 0.06); border-left: 4px solid var(--warning-amber); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; font-style: italic; line-height: 1.6; color: var(--text-primary); }
+
+/* --- CODE BLOCKS --- */
+.code-header { display: flex; justify-content: space-between; align-items: center; background: #1f2937; padding: 10px 18px; border-radius: 8px 8px 0 0; border-bottom: 1px solid #374151; }
+.copy-btn { background: #374151; border: none; color: white; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s; }
+.copy-btn:hover { background: var(--react-cyan); color: #000; }
+pre { background-color: var(--code-bg); display: block; padding: 20px; border-radius: 0 0 8px 8px; font-family: 'Fira Code', monospace; font-size: 13.5px; color: var(--text-primary); line-height: 1.6; overflow-x: auto; border: 1px solid var(--border-color); border-top: none; }
+
+/* --- QUIZ UI --- */
+.answers-stack { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 22px 0; }
+.quiz-btn { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-primary); padding: 14px 18px; border-radius: 8px; cursor: pointer; text-align: left; font-size: 14px; transition: all 0.2s; font-weight: 500; }
+.quiz-btn:hover { border-color: var(--react-cyan); background: rgba(6, 182, 212, 0.04); }
+.quiz-btn.correct-ans { background: rgba(16, 185, 129, 0.12) !important; border-color: var(--success-green) !important; color: var(--success-green); font-weight: 600; }
+.quiz-btn.wrong-ans { background: rgba(239, 68, 68, 0.12) !important; border-color: var(--danger-red) !important; color: var(--danger-red); font-weight: 600; }
+
+.nav-action-btn { background-color: var(--react-cyan); color: #030712; border: none; padding: 12px 26px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; transition: all 0.2s; display: inline-block; }
+.nav-action-btn:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3); }
+
+/* --- JONLI MUHARRIR PLAYGROUND MODAL --- */
+.modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 7, 18, 0.85); z-index: 5000; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; }
+.modal-content { background: var(--bg-main); width: 100%; max-width: 1300px; height: 85vh; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); }
+.modal-header { padding: 18px 25px; background: var(--bg-sidebar); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+.modal-header h3 { color: var(--text-primary); font-size: 17px; font-weight: 700; }
+.close-btn { background: none; border: none; color: var(--text-muted); font-size: 30px; cursor: pointer; transition: color 0.2s; line-height: 1; }
+.close-btn:hover { color: var(--danger-red); }
+.playground-layout { display: flex; flex: 1; height: calc(100% - 60px); }
+.editor-pane, .preview-pane { flex: 1; display: flex; flex-direction: column; padding: 20px; width: 50%; }
+.editor-pane { border-right: 1px solid var(--border-color); }
+#live-code-editor { flex: 1; background: var(--code-bg); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; font-family: 'Fira Code', monospace; font-size: 13.5px; resize: none; outline: none; margin-bottom: 15px; line-gradient: 1.5; }
+#live-preview-frame { flex: 1; background: white; border: 1px solid var(--border-color); border-radius: 8px; width: 100%; }
+.run-btn { background: var(--success-green); color: white; width: 100%; }
+.run-btn:hover { box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3); }
+
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   --- GIGANT ENTERPRISE FOOTER ---
+   ========================================================================== */
+.app-footer {
+    background-color: var(--bg-sidebar);
+    border-top: 1px solid var(--border-color);
+    padding: 60px 40px 30px 40px;
+    margin-top: 60px;
+    position: relative;
+    z-index: 100;
+}
+
+.footer-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.footer-brand-section {
+    flex: 1;
+    min-width: 280px;
+    max-width: 450px;
+}
+
+.footer-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.social-icon:hover {
+    border-color: var(--react-cyan);
+    color: var(--react-cyan);
+    transform: translateY(-2px);
+}
+
+.footer-links-grid {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.footer-column {
+    min-width: 140px;
+}
+
+.footer-column h4 {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: color 0.2s;
+}
+
+.footer-column ul li a:hover {
+    color: var(--react-cyan);
+}
+
+.footer-bottom {
+    max-width: 1300px;
+    margin: 40px auto 0 auto;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.author-highlight {
+    color: var(--react-cyan);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   --- ULTRA RESPONSIVE MEDIA QUERIES ---
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .content-viewport { padding: 40px 20px; }
+    .sidebar-navigation { width: 260px; }
+    .app-header { padding: 0 20px; }
+}
+
+@media (max-width: 1024px) {
+    .menu-toggle-btn { display: block; }
+    
+    .header-nav { display: none; } /* Mobil ekranlarda yuqori nav yashiriladi */
+    
+    .sidebar-navigation {
+        position: fixed;
+        left: 0;
+        top: 75px;
+        height: calc(100vh - 75px);
+        width: 280px;
+        transform: translateX(-100%);
+        box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+    }
+    
+    body.sidebar-open .sidebar-navigation {
+        transform: translateX(0);
+    }
+    
+    .content-viewport { max-width: 100%; }
+    
+    .playground-layout { flex-direction: column; overflow-y: auto; }
+    .editor-pane, .preview-pane { width: 100%; height: auto; min-height: 350px; }
+    .editor-pane { border-right: none; border-bottom: 1px solid var(--border-color); }
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        height: auto;
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .header-left { justify-content: space-between; width: 100%; }
+    .header-right { flex-direction: column-reverse; align-items: stretch; gap: 15px; width: 100%; }
+    
+    .search-container { width: 100% !important; }
+    .academy-progress-wrapper { width: 100%; }
+    
+    .sidebar-navigation { top: 185px; height: calc(100vh - 185px); }
+    
+    .footer-container { flex-direction: column; gap: 35px; }
+    .footer-links-grid { gap: 35px; justify-content: space-between; }
+}
+</style>
+    <script src="script.js"></script>
+</body>
+</html>
